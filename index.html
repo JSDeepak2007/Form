@@ -188,8 +188,15 @@
   <h1>Welcome back</h1>
   <p class="subtitle">Sign in to your account to continue.</p>
 
-  <!-- Native POST — browser submits directly to Forminit -->
-  <form action="https://formspree.io/f/xdaqdrra" method="POST" onsubmit="return validate()">
+  <div id="successMsg" style="display:none; text-align:center; padding: 2rem 0;">
+    <div style="width:52px;height:52px;border-radius:50%;background:rgba(108,99,255,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8b83ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1 style="font-family:'Sora',sans-serif;font-size:1.3rem;margin-bottom:.4rem;">Signed in!</h1>
+    <p style="color:#6b7280;font-size:.875rem;">You have successfully signed in.</p>
+  </div>
+
+  <form id="loginForm" action="https://formspree.io/f/xdaqdrra" method="POST" onsubmit="return handleSubmit(event)">
 
     <div class="field">
       <label for="input1">Username</label>
@@ -212,7 +219,9 @@
 </div>
 
 <script>
-  function validate() {
+  async function handleSubmit(e) {
+    e.preventDefault();
+
     const u = document.getElementById('input1');
     const p = document.getElementById('input2');
     const uErr = document.getElementById('userErr');
@@ -221,11 +230,28 @@
 
     if (!u.value.trim()) { uErr.style.display = 'block'; ok = false; }
     else { uErr.style.display = 'none'; }
-
     if (!p.value.trim()) { pErr.style.display = 'block'; ok = false; }
     else { pErr.style.display = 'none'; }
+    if (!ok) return false;
 
-    return ok; // returning true lets the form submit natively to Forminit
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+
+    const form = document.getElementById('loginForm');
+    await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    // Hide form, show success — no redirect
+    form.style.display = 'none';
+    document.querySelector('.divider').style.display = 'none';
+    document.querySelector('.signup-row').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+
+    return false;
   }
 
   document.getElementById('input1').addEventListener('input', function() {
