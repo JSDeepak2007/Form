@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.container{
+    background:#fff;
+    padding:35px;
+    width:350px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#status{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <form id="demoForm" action="https://formspree.io/f/xkodzlbl" method="POST">
+
+        <label for="input1">INPUT1</label>
+        <input
+            type="text"
+            id="input1"
+            name="INPUT1"
+            placeholder="Enter INPUT1"
+            required
+        >
+
+        <label for="input2">INPUT2</label>
+        <input
+            type="text"
+            id="input2"
+            name="INPUT2"
+            placeholder="Enter INPUT2"
+            required
+        >
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="status"></p>
+</div>
+
+<script>
+const form = document.getElementById("demoForm");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+            "Accept": "application/json"
+        }
+    });
+
+    if (response.ok) {
+        status.textContent = "Submitted successfully!";
+        form.reset();
+    } else {
+        status.textContent = "Submission failed.";
+    }
+});
+</script>
+
+</body>
+</html>
