@@ -1,132 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
+    :root {
+      --bg:        #0f1117;
+      --surface:   #181c27;
+      --border:    #2a2f42;
+      --accent:    #6c63ff;
+      --accent-hl: #8b83ff;
+      --text:      #e8eaf0;
+      --muted:     #6b7280;
+      --danger:    #f87171;
+      --radius:    12px;
+    }
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#4facfe,#00f2fe);
-}
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      padding: 1.5rem;
+    }
 
-.container{
-    background:#fff;
-    padding:35px;
-    width:350px;
-    border-radius:12px;
-    box-shadow:0 10px 30px rgba(0,0,0,.2);
-}
+    /* ambient glow behind card */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,.18) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      pointer-events: none;
+    }
 
-h2{
-    text-align:center;
-    margin-bottom:20px;
-}
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2.25rem 2rem;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 40px rgba(0,0,0,.45);
+    }
 
-label{
-    display:block;
-    margin-top:12px;
-    margin-bottom:6px;
-    font-weight:bold;
-    color:#333;
-}
+    .logo {
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .logo svg { width: 22px; height: 22px; fill: #fff; }
 
-input{
-    width:100%;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:16px;
-    margin-bottom:8px;
-}
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: .35rem;
+    }
+    .subtitle {
+      font-size: .875rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
 
-button{
-    width:100%;
-    padding:12px;
-    margin-top:15px;
-    border:none;
-    border-radius:8px;
-    background:#007bff;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-}
+    .field { margin-bottom: 1.15rem; }
 
-button:hover{
-    background:#0056b3;
-}
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: .45rem;
+    }
 
-#status{
-    margin-top:15px;
-    text-align:center;
-    font-weight:bold;
-}
-</style>
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .72rem 1rem;
+      font-size: .95rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,.18);
+    }
+    input::placeholder { color: var(--muted); }
+
+    .forgot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: .4rem;
+    }
+    .forgot a {
+      font-size: .8rem;
+      color: var(--accent-hl);
+      text-decoration: none;
+    }
+    .forgot a:hover { text-decoration: underline; }
+
+    /* error message slot */
+    .error-msg {
+      display: none;
+      font-size: .82rem;
+      color: var(--danger);
+      margin-top: .4rem;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: .78rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      letter-spacing: .01em;
+    }
+    button[type="submit"]:hover {
+      background: var(--accent-hl);
+      box-shadow: 0 4px 18px rgba(108,99,255,.35);
+    }
+    button[type="submit"]:active { transform: scale(.98); }
+    button[type="submit"]:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 1.5rem 0 1.2rem;
+    }
+    .divider span { flex: 1; height: 1px; background: var(--border); }
+    .divider p { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+
+    .signup-row {
+      text-align: center;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .signup-row a {
+      color: var(--accent-hl);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .signup-row a:hover { text-decoration: underline; }
+
+    /* success overlay */
+    .success-overlay {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+    }
+    .success-overlay.visible { display: flex; }
+    .form-content.hidden { display: none; }
+
+    .check-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(108,99,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .check-circle svg { width: 28px; height: 28px; stroke: var(--accent-hl); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-    <h2>Login</h2>
+<div class="card">
 
-    <form id="demoForm" action="https://formspree.io/f/xkodzlbl" method="POST">
+  <!-- Logo mark -->
+  <div class="logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+  </div>
 
-        <label for="input1">INPUT1</label>
-        <input
-            type="text"
-            id="input1"
-            name="INPUT1"
-            placeholder="Enter INPUT1"
-            required
-        >
+  <!-- Form content -->
+  <div class="form-content" id="formContent">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to your account to continue.</p>
 
-        <label for="input2">INPUT2</label>
-        <input
-            type="text"
-            id="input2"
-            name="INPUT2"
-            placeholder="Enter INPUT2"
-            required
-        >
+    <form id="loginForm" action="https://forminit.com/f/zpg3zb8rej6" method="POST">
 
-        <button type="submit">Submit</button>
+      <div class="field">
+        <label for="input1">Input1</label>
+        <input type="text" id="input1" name="input1" placeholder="Enter your input" autocomplete="input1" required />
+        <p class="error-msg" id="userErr">Please enter your input1.</p>
+      </div>
+
+      <div class="field">
+        <label for="input2">Input2</label>
+        <input type="password" id="input2" name="input2" placeholder="Enter your input" autocomplete="input2" required />
+        <p class="error-msg" id="passErr">Please enter your input2.</p>
+        <div class="forgot"><a href="#">Forgot password?</a></div>
+      </div>
+
+      <button type="submit" id="submitBtn">Sign in</button>
     </form>
 
-    <p id="status"></p>
+    <div class="divider"><span></span><p>Don't have an account?</p><span></span></div>
+    <p class="signup-row"><a href="#">Create an account</a></p>
+  </div>
+
+  <!-- Success state -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1 style="font-size:1.3rem">Signed in!</h1>
+    <p class="subtitle" style="margin:0">Redirecting you now…</p>
+  </div>
+
 </div>
 
 <script>
-const form = document.getElementById("demoForm");
-const status = document.getElementById("status");
+  const form = document.getElementById('loginForm');
+  const btn  = document.getElementById('submitBtn');
+  const u    = document.getElementById('input1');
+  const p    = document.getElementById('input2');
+  const uErr = document.getElementById('userErr');
+  const pErr = document.getElementById('passErr');
 
-form.addEventListener("submit", async (e) => {
+  function validate() {
+    let ok = true;
+    if (!u.value.trim()) { uErr.style.display = 'block'; ok = false; } else { uErr.style.display = 'none'; }
+    if (!p.value.trim()) { pErr.style.display = 'block'; ok = false; } else { pErr.style.display = 'none'; }
+    return ok;
+  }
+
+  u.addEventListener('input', () => { if (u.value.trim()) uErr.style.display = 'none'; });
+  p.addEventListener('input', () => { if (p.value.trim()) pErr.style.display = 'none'; });
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!validate()) return;
 
-    const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: {
-            "Accept": "application/json"
-        }
-    });
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
 
-    if (response.ok) {
-        status.textContent = "Submitted successfully!";
-        form.reset();
-    } else {
-        status.textContent = "Submission failed.";
-    }
-});
+    try {
+      const fd = new FormData(form);
+      await fetch(form.action, { method: 'POST', body: fd, mode: 'no-cors' });
+    } catch (_) { /* no-cors — response blocked, treat as success */ }
+
+    // Show success state
+    document.getElementById('formContent').classList.add('hidden');
+    document.getElementById('successOverlay').classList.add('visible');
+  });
 </script>
 
 </body>
